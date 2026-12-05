@@ -312,8 +312,8 @@
     <div id="account" class="section active">
       <div class="section-title">👤 الاستعلام عن حالة الاشتراك</div>
       <div class="form-group">
-        <label for="usernameInput">أدخل اسم المستخدم (Username):</label>
-        <input type="text" id="usernameInput" placeholder="أدخل اسم المستخدم الخاص باشتراكك" />
+        <label for="usernameInput">أدخل الاسم الثلاثي للمشترك:</label>
+        <input type="text" id="usernameInput" placeholder="مثال: خضير سليمان الناصر" />
       </div>
       <button class="btn btn-primary" onclick="checkAccount()">عرض بيانات الاشتراك</button>
 
@@ -328,7 +328,7 @@
         <div class="section-title" style="font-size: 1.05rem;">✅ إرسال طلب اشتراك أو تجديد</div>
         <div class="form-group">
           <label for="orderName">اسم المشترك أو الاسم الكامل:</label>
-          <input type="text" id="orderName" placeholder="اكتب اسمك أو اسم المستخدم" />
+          <input type="text" id="orderName" placeholder="اكتب اسمك الثلاثي" />
         </div>
         <div class="form-group">
           <label for="orderPhone">رقم الهاتف / واتساب للتواصل:</label>
@@ -357,7 +357,7 @@
       </div>
       <div class="form-group">
         <label for="ticketUser">اسم المشترك / المنطقة:</label>
-        <input type="text" id="ticketUser" placeholder="الاسم والمنطقة أو اسم المستخدم" />
+        <input type="text" id="ticketUser" placeholder="الاسم والمنطقة" />
       </div>
       <div class="form-group">
         <label for="ticketPhone">رقم التواصل:</label>
@@ -427,6 +427,15 @@
       document.getElementById("orderName").focus();
     }
 
+    function normalizeLookupKey(input) {
+      if (!input) return "";
+      let s = String(input).trim().toLowerCase();
+      s = s.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه");
+      s = s.replace(/[^\w\s\u0600-\u06FF]/g, " ");
+      s = s.replace(/\s+/g, "_").replace(/^_+|_+$/g, "");
+      return s;
+    }
+
     function calculateDaysLeft(expiryDateStr) {
       if (!expiryDateStr) return null;
       const target = new Date(`${expiryDateStr}T23:59:59`);
@@ -435,28 +444,61 @@
       return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
     }
 
+    async function findSubscriberInFirebase(rawQuery) {
+      const normalized = normalizeLookupKey(rawQuery);
+      if (!normalized) return null;
+
+      for (const candidate of [rawQuery.trim(), normalized]) {
+        if (!candidate) continue;
+        const directRes = await fetch(`${FIREBASE_DB_URL}/subscribers/${encodeURIComponent(candidate)}.json`);
+        if (directRes.ok) {
+          const data = await directRes.json();
+          if (data && typeof data === "object") {
+            return { key: candidate, data };
+          }
+        }
+      }
+
+      const allRes = await fetch(`${FIREBASE_DB_URL}/subscribers.json`);
+      if (!allRes.ok) return null;
+      const allData = await allRes.json();
+      if (!allData || typeof allData !== "object") return null;
+
+      for (const [key, val] of Object.entries(allData)) {
+        if (!val || typeof val !== "object") continue;
+        const keyNorm = normalizeLookupKey(key);
+        const nameNorm = normalizeLookupKey(val.fullName || "");
+        if (keyNorm === normalized || (nameNorm && nameNorm === normalized)) {
+          return { key, data: val };
+        }
+      }
+
+      return null;
+    }
+
     async function checkAccount() {
-      const username = document.getElementById("usernameInput").value.trim().toLowerCase();
+      const rawInput = document.getElementById("usernameInput").value.trim();
       const resultBox = document.getElementById("accountResult");
       resultBox.style.display = "block";
 
-      if (!username) {
-        resultBox.innerHTML = `<p style="color:#fca5a5;">⚠️ يرجى إدخال اسم المستخدم أولاً.</p>`;
+      if (!rawInput) {
+        resultBox.innerHTML = `<p style="color:#fca5a5;">⚠️ يرجى إدخال الاسم الثلاثي أولاً.</p>`;
         return;
       }
 
       resultBox.innerHTML = `<p style="color:#94a3b8;">⏳ جاري التحقق من بيانات الاشتراك...</p>`;
 
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/subscribers/${encodeURIComponent(username)}.json`);
-        if (!res.ok) throw new Error("Network error");
-        const user = await res.json();
+        const found = await findSubscriberInFirebase(rawInput);
 
-        if (!user) {
-          resultBox.innerHTML = `<p style="color:#fca5a5;">❌ لم يتم العثور على اسم المستخدم <strong>${username}</strong> في قاعدة البيانات.</p>`;
+        if (!found) {
+          resultBox.innerHTML = `<p style="color:#fca5a5;">❌ لم يتم العثور على اسم المشترك <strong>${rawInput}</strong> في قاعدة البيانات.</p>`;
           return;
         }
 
+        const user = found.data;
+        const displayName = user.fullName || rawInput;
+        const towerVal = user.tower ? String(user.tower) : "غير محدد";
         const days = typeof user.daysLeft === "number" ? user.daysLeft : calculateDaysLeft(user.expiryDate);
         const daysLabel =
           typeof days === "number"
@@ -466,22 +508,22 @@
             : "";
 
         resultBox.innerHTML = `
-          <p><strong>👤 الاسم:</strong> ${user.fullName || username}</p>
-          <p><strong>🔑 اسم المستخدم:</strong> ${username}</p>
+          <p><strong>👤 الاسم الثلاثي:</strong> ${displayName}</p>
           <p><strong>📡 الحالة:</strong> ${user.status || "فعّال ✅"}</p>
           <p><strong>📦 الباقة:</strong> ${user.plan || "غير محدد"}</p>
+          <p><strong>🗼 البرج المتصل منه:</strong> ${towerVal}</p>
           <p><strong>📅 تاريخ الانتهاء:</strong> ${user.expiryDate || "غير محدد"} ${daysLabel}</p>
-          <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="quickRenew('${username}')">✅ طلب تجديد هذا الاشتراك</button>
+          <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="quickRenew('${displayName}')">✅ طلب تجديد هذا الاشتراك</button>
         `;
       } catch (err) {
         resultBox.innerHTML = `<p style="color:#fca5a5;">⚠️ تعذر الاتصال بقاعدة البيانات حالياً، يرجى المحاولة لاحقاً.</p>`;
       }
     }
 
-    function quickRenew(username) {
+    function quickRenew(subscriberName) {
       const plansTabBtn = document.querySelectorAll(".tab-btn")[1];
       switchTab("plans", plansTabBtn);
-      document.getElementById("orderName").value = username;
+      document.getElementById("orderName").value = subscriberName;
       orderPlanSelect.value = "تجديد الاشتراك الحالي";
     }
 
