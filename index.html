@@ -303,26 +303,23 @@
   </header>
 
   <div class="container">
-    <!-- أزرار التنقل -->
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('account', this)">👤 اشتراكي</button>
       <button class="tab-btn" onclick="switchTab('plans', this)">📦 الباقات</button>
       <button class="tab-btn" onclick="switchTab('support', this)">🛠️ الدعم الفني</button>
     </div>
 
-    <!-- قسم الاستعلام عن الاشتراك -->
     <div id="account" class="section active">
       <div class="section-title">👤 الاستعلام عن حالة الاشتراك</div>
       <div class="form-group">
         <label for="usernameInput">أدخل اسم المستخدم (Username):</label>
-        <input type="text" id="usernameInput" placeholder="مثال: ali99" />
+        <input type="text" id="usernameInput" placeholder="أدخل اسم المستخدم الخاص باشتراكك" />
       </div>
       <button class="btn btn-primary" onclick="checkAccount()">عرض بيانات الاشتراك</button>
 
       <div id="accountResult" class="result-box"></div>
     </div>
 
-    <!-- قسم الباقات -->
     <div id="plans" class="section">
       <div class="section-title">📦 باقات المستقبل نت — اختر الباقة المناسبة لك</div>
       <div class="plans-grid" id="plansContainer"></div>
@@ -348,7 +345,6 @@
       </div>
     </div>
 
-    <!-- قسم الدعم الفني والأعطال -->
     <div id="support" class="section">
       <div class="section-title">🛠️ الإبلاغ عن عطل أو مشكلة فنية</div>
       <div class="form-group">
@@ -375,7 +371,6 @@
       <div id="ticketAlert" class="alert"></div>
     </div>
 
-    <!-- شريط التواصل المباشر -->
     <div class="contact-bar">
       <p>أوقات الدوام: يومياً من الساعة 9 صباحاً حتى 10 مساءً | رقم الخدمة: <strong>0931736096</strong></p>
       <div class="contact-actions">
@@ -386,11 +381,10 @@
   </div>
 
   <script>
-    // إعدادات الربط مع بوت التلغرام الخاص بك
     const TELEGRAM_BOT_TOKEN = "9021432416:AAEdU_wvY7qgll-88kFV3l67MQ7Kv3F8CZs";
     const ADMIN_CHAT_ID = "570685118";
+    const FIREBASE_DB_URL = "https://futurenet-db-default-rtdb.firebaseio.com";
 
-    // باقات المستقبل نت
     const PLANS = [
       { name: "اشتراك 2 ميغا", price: "1200" },
       { name: "اشتراك 3 ميغا", price: "1400" },
@@ -402,18 +396,6 @@
       { name: "اشتراك 24 ميغا", price: "6000" }
     ];
 
-    // قاعدة بيانات تجريبية (يمكن ربطها بـ Firebase لاحقاً)
-    const mockDB = {
-      ali99: {
-        fullName: "علي المحمد",
-        status: "فعّال ✅",
-        plan: "اشتراك 8 ميغا",
-        expiryDate: "2026-12-22",
-        daysLeft: 16
-      }
-    };
-
-    // تعبئة الباقات تلقائياً في الصفحة
     const plansContainer = document.getElementById("plansContainer");
     const orderPlanSelect = document.getElementById("orderPlanSelect");
 
@@ -445,7 +427,15 @@
       document.getElementById("orderName").focus();
     }
 
-    function checkAccount() {
+    function calculateDaysLeft(expiryDateStr) {
+      if (!expiryDateStr) return null;
+      const target = new Date(`${expiryDateStr}T23:59:59`);
+      if (Number.isNaN(target.getTime())) return null;
+      const diffMs = target.getTime() - Date.now();
+      return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    }
+
+    async function checkAccount() {
       const username = document.getElementById("usernameInput").value.trim().toLowerCase();
       const resultBox = document.getElementById("accountResult");
       resultBox.style.display = "block";
@@ -455,20 +445,37 @@
         return;
       }
 
-      const user = mockDB[username];
-      if (!user) {
-        resultBox.innerHTML = `<p style="color:#fca5a5;">❌ لم يتم العثور على اسم المستخدم <strong>${username}</strong>. تأكد من كتابته بشكل صحيح (جرب <code>ali99</code> للتجربة).</p>`;
-        return;
-      }
+      resultBox.innerHTML = `<p style="color:#94a3b8;">⏳ جاري التحقق من بيانات الاشتراك...</p>`;
 
-      resultBox.innerHTML = `
-        <p><strong>👤 الاسم:</strong> ${user.fullName}</p>
-        <p><strong>🔑 اسم المستخدم:</strong> ${username}</p>
-        <p><strong>📡 الحالة:</strong> ${user.status}</p>
-        <p><strong>📦 الباقة:</strong> ${user.plan}</p>
-        <p><strong>📅 تاريخ الانتهاء:</strong> ${user.expiryDate} (متبقي ${user.daysLeft} يوم)</p>
-        <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="quickRenew('${username}')">✅ طلب تجديد هذا الاشتراك</button>
-      `;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/subscribers/${encodeURIComponent(username)}.json`);
+        if (!res.ok) throw new Error("Network error");
+        const user = await res.json();
+
+        if (!user) {
+          resultBox.innerHTML = `<p style="color:#fca5a5;">❌ لم يتم العثور على اسم المستخدم <strong>${username}</strong> في قاعدة البيانات.</p>`;
+          return;
+        }
+
+        const days = typeof user.daysLeft === "number" ? user.daysLeft : calculateDaysLeft(user.expiryDate);
+        const daysLabel =
+          typeof days === "number"
+            ? days >= 0
+              ? `(متبقي ${days} يوم)`
+              : `(منتهي منذ ${Math.abs(days)} يوم)`
+            : "";
+
+        resultBox.innerHTML = `
+          <p><strong>👤 الاسم:</strong> ${user.fullName || username}</p>
+          <p><strong>🔑 اسم المستخدم:</strong> ${username}</p>
+          <p><strong>📡 الحالة:</strong> ${user.status || "فعّال ✅"}</p>
+          <p><strong>📦 الباقة:</strong> ${user.plan || "غير محدد"}</p>
+          <p><strong>📅 تاريخ الانتهاء:</strong> ${user.expiryDate || "غير محدد"} ${daysLabel}</p>
+          <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="quickRenew('${username}')">✅ طلب تجديد هذا الاشتراك</button>
+        `;
+      } catch (err) {
+        resultBox.innerHTML = `<p style="color:#fca5a5;">⚠️ تعذر الاتصال بقاعدة البيانات حالياً، يرجى المحاولة لاحقاً.</p>`;
+      }
     }
 
     function quickRenew(username) {
