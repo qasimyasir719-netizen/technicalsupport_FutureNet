@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المستقبل نت | بوابة المشتركين والدعم الفني</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070d19;
+      --card-bg: #0f192d;
+      --card-border: #1e2f52;
+      --primary: #00a8ff;
+      --primary-hover: #0086cc;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 16px;
+      background: linear-gradient(180deg, #0c1b36 0%, var(--bg-dark) 100%);
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    header h1 span {
+      color: var(--primary);
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      padding: 12px 8px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(0, 168, 255, 0.3);
+    }
+
+    .section {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: #081020;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--accent);
+      color: #fff;
+      margin-top: 10px;
+    }
+
+    .result-box {
+      margin-top: 16px;
+      padding: 16px;
+      background: #081020;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      display: none;
+    }
+
+    .result-box p {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .plan-card {
+      background: #081020;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-speed {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .plan-price {
+      background: #0f2142;
+      color: var(--primary);
+      font-size: 1.3rem;
+      font-weight: 800;
+      padding: 8px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .plan-price small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .btn-sm {
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+
+    .contact-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .contact-bar p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      padding: 11px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .whatsapp-btn {
+      background: #16a34a;
+    }
+
+    .call-btn {
+      background: #2563eb;
+    }
+
+    .alert {
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--accent);
+      color: #6ee7b7;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+    }
+
+    @media (max-width: 480px) {
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>المستقبل <span>نت</span> 🌐</h1>
+    <p>بوابة المشتركين — الاستعلام عن الاشتراك، الباقات، والدعم الفني</p>
+  </header>
+
+  <div class="container">
+    <!-- أزرار التنقل -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('account', this)">👤 اشتراكي</button>
+      <button class="tab-btn" onclick="switchTab('plans', this)">📦 الباقات</button>
+      <button class="tab-btn" onclick="switchTab('support', this)">🛠️ الدعم الفني</button>
+    </div>
+
+    <!-- قسم الاستعلام عن الاشتراك -->
+    <div id="account" class="section active">
+      <div class="section-title">👤 الاستعلام عن حالة الاشتراك</div>
+      <div class="form-group">
+        <label for="usernameInput">أدخل اسم المستخدم (Username):</label>
+        <input type="text" id="usernameInput" placeholder="مثال: ali99" />
+      </div>
+      <button class="btn btn-primary" onclick="checkAccount()">عرض بيانات الاشتراك</button>
+
+      <div id="accountResult" class="result-box"></div>
+    </div>
+
+    <!-- قسم الباقات -->
+    <div id="plans" class="section">
+      <div class="section-title">📦 باقات المستقبل نت — اختر الباقة المناسبة لك</div>
+      <div class="plans-grid" id="plansContainer"></div>
+
+      <div style="margin-top: 18px; border-top: 1px solid var(--card-border); padding-top: 16px;">
+        <div class="section-title" style="font-size: 1.05rem;">✅ إرسال طلب اشتراك أو تجديد</div>
+        <div class="form-group">
+          <label for="orderName">اسم المشترك أو الاسم الكامل:</label>
+          <input type="text" id="orderName" placeholder="اكتب اسمك أو اسم المستخدم" />
+        </div>
+        <div class="form-group">
+          <label for="orderPhone">رقم الهاتف / واتساب للتواصل:</label>
+          <input type="tel" id="orderPhone" placeholder="09xxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label for="orderPlanSelect">الباقة المطلوبة:</label>
+          <select id="orderPlanSelect">
+            <option value="تجديد الاشتراك الحالي">تجديد الاشتراك الحالي</option>
+          </select>
+        </div>
+        <button class="btn btn-success" onclick="submitPlanOrder()">إرسال الطلب الآن</button>
+        <div id="orderAlert" class="alert"></div>
+      </div>
+    </div>
+
+    <!-- قسم الدعم الفني والأعطال -->
+    <div id="support" class="section">
+      <div class="section-title">🛠️ الإبلاغ عن عطل أو مشكلة فنية</div>
+      <div class="form-group">
+        <label for="ticketType">نوع المشكلة:</label>
+        <select id="ticketType">
+          <option value="🔴 انقطاع كامل في الإنترنت">🔴 انقطاع كامل في الإنترنت</option>
+          <option value="🟡 بطء أو تقطيع في الخدمة">🟡 بطء أو تقطيع في الخدمة</option>
+          <option value="📡 مشكلة في الراوتر أو الإشارة">📡 مشكلة في الراوتر أو الإشارة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="ticketUser">اسم المشترك / المنطقة:</label>
+        <input type="text" id="ticketUser" placeholder="الاسم والمنطقة أو اسم المستخدم" />
+      </div>
+      <div class="form-group">
+        <label for="ticketPhone">رقم التواصل:</label>
+        <input type="tel" id="ticketPhone" placeholder="09xxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label for="ticketDetails">وصف قصير للمشكلة:</label>
+        <textarea id="ticketDetails" rows="3" placeholder="اشرح المشكلة باختصار..."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="submitTicket()">إرسال بلاغ العطل</button>
+      <div id="ticketAlert" class="alert"></div>
+    </div>
+
+    <!-- شريط التواصل المباشر -->
+    <div class="contact-bar">
+      <p>أوقات الدوام: يومياً من الساعة 9 صباحاً حتى 10 مساءً | رقم الخدمة: <strong>0931736096</strong></p>
+      <div class="contact-actions">
+        <a href="https://wa.me/963931736096" target="_blank" class="contact-link whatsapp-btn">💬 تواصل واتساب</a>
+        <a href="tel:0931736096" class="contact-link call-btn">📞 اتصال مباشر</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // إعدادات الربط مع بوت التلغرام الخاص بك
+    const TELEGRAM_BOT_TOKEN = "9021432416:AAEdU_wvY7qgll-88kFV3l67MQ7Kv3F8CZs";
+    const ADMIN_CHAT_ID = "570685118";
+
+    // باقات المستقبل نت
+    const PLANS = [
+      { name: "اشتراك 2 ميغا", price: "1200" },
+      { name: "اشتراك 3 ميغا", price: "1400" },
+      { name: "اشتراك 4 ميغا", price: "1700" },
+      { name: "اشتراك 6 ميغا", price: "2200" },
+      { name: "اشتراك 8 ميغا", price: "2800" },
+      { name: "اشتراك 10 ميغا", price: "3000" },
+      { name: "اشتراك 16 ميغا", price: "4300" },
+      { name: "اشتراك 24 ميغا", price: "6000" }
+    ];
+
+    // قاعدة بيانات تجريبية (يمكن ربطها بـ Firebase لاحقاً)
+    const mockDB = {
+      ali99: {
+        fullName: "علي المحمد",
+        status: "فعّال ✅",
+        plan: "اشتراك 8 ميغا",
+        expiryDate: "2026-12-22",
+        daysLeft: 16
+      }
+    };
+
+    // تعبئة الباقات تلقائياً في الصفحة
+    const plansContainer = document.getElementById("plansContainer");
+    const orderPlanSelect = document.getElementById("orderPlanSelect");
+
+    PLANS.forEach(plan => {
+      const card = document.createElement("div");
+      card.className = "plan-card";
+      card.innerHTML = `
+        <div class="plan-speed">${plan.name}</div>
+        <div class="plan-price">${plan.price} <small>ليرة سورية جديدة</small></div>
+        <button class="btn btn-primary btn-sm" onclick="choosePlan('${plan.name} (${plan.price} ل.س)')">اختيار الباقة</button>
+      `;
+      plansContainer.appendChild(card);
+
+      const option = document.createElement("option");
+      option.value = `${plan.name} (${plan.price} ليرة سورية جديدة)`;
+      option.textContent = `${plan.name} — ${plan.price} ل.س`;
+      orderPlanSelect.appendChild(option);
+    });
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function choosePlan(planLabel) {
+      orderPlanSelect.value = planLabel;
+      document.getElementById("orderName").focus();
+    }
+
+    function checkAccount() {
+      const username = document.getElementById("usernameInput").value.trim().toLowerCase();
+      const resultBox = document.getElementById("accountResult");
+      resultBox.style.display = "block";
+
+      if (!username) {
+        resultBox.innerHTML = `<p style="color:#fca5a5;">⚠️ يرجى إدخال اسم المستخدم أولاً.</p>`;
+        return;
+      }
+
+      const user = mockDB[username];
+      if (!user) {
+        resultBox.innerHTML = `<p style="color:#fca5a5;">❌ لم يتم العثور على اسم المستخدم <strong>${username}</strong>. تأكد من كتابته بشكل صحيح (جرب <code>ali99</code> للتجربة).</p>`;
+        return;
+      }
+
+      resultBox.innerHTML = `
+        <p><strong>👤 الاسم:</strong> ${user.fullName}</p>
+        <p><strong>🔑 اسم المستخدم:</strong> ${username}</p>
+        <p><strong>📡 الحالة:</strong> ${user.status}</p>
+        <p><strong>📦 الباقة:</strong> ${user.plan}</p>
+        <p><strong>📅 تاريخ الانتهاء:</strong> ${user.expiryDate} (متبقي ${user.daysLeft} يوم)</p>
+        <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="quickRenew('${username}')">✅ طلب تجديد هذا الاشتراك</button>
+      `;
+    }
+
+    function quickRenew(username) {
+      const plansTabBtn = document.querySelectorAll(".tab-btn")[1];
+      switchTab("plans", plansTabBtn);
+      document.getElementById("orderName").value = username;
+      orderPlanSelect.value = "تجديد الاشتراك الحالي";
+    }
+
+    async function sendToTelegram(text) {
+      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: ADMIN_CHAT_ID,
+          text: text,
+          parse_mode: "Markdown"
+        })
+      });
+      return response.ok;
+    }
+
+    async function submitPlanOrder() {
+      const name = document.getElementById("orderName").value.trim();
+      const phone = document.getElementById("orderPhone").value.trim();
+      const plan = document.getElementById("orderPlanSelect").value;
+      const alertBox = document.getElementById("orderAlert");
+
+      if (!name || !phone) {
+        alertBox.className = "alert alert-error";
+        alertBox.textContent = "⚠️ يرجى إدخال الاسم ورقم الهاتف للتواصل.";
+        alertBox.style.display = "block";
+        return;
+      }
+
+      const msg =
+        `🌐 *طلب باقة / تجديد من الموقع*\n` +
+        `• الباقة المطلوبة: *${plan}*\n` +
+        `• المشترك: ${name}\n` +
+        `• رقم الهاتف: \`${phone}\``;
+
+      const sent = await sendToTelegram(msg);
+      if (sent) {
+        alertBox.className = "alert alert-success";
+        alertBox.textContent = "✅ تم إرسال طلبك بنجاح! سيتواصل معك فريق المستقبل نت قريباً.";
+        document.getElementById("orderName").value = "";
+        document.getElementById("orderPhone").value = "";
+      } else {
+        alertBox.className = "alert alert-error";
+        alertBox.textContent = "❌ تعذر إرسال الطلب حالياً، يرجى المحاولة لاحقاً أو التواصل واتساب.";
+      }
+      alertBox.style.display = "block";
+    }
+
+    async function submitTicket() {
+      const type = document.getElementById("ticketType").value;
+      const user = document.getElementById("ticketUser").value.trim();
+      const phone = document.getElementById("ticketPhone").value.trim();
+      const details = document.getElementById("ticketDetails").value.trim();
+      const alertBox = document.getElementById("ticketAlert");
+
+      if (!user || !details) {
+        alertBox.className = "alert alert-error";
+        alertBox.textContent = "⚠️ يرجى كتابة اسم المشترك / المنطقة ووصف المشكلة.";
+        alertBox.style.display = "block";
+        return;
+      }
+
+      const msg =
+        `🚨 *بلاغ عطل جديد من الموقع*\n` +
+        `• النوع: ${type}\n` +
+        `• المشترك / المنطقة: ${user}\n` +
+        `• رقم التواصل: \`${phone || "غير مرفق"}\`\n` +
+        `• التفاصيل: ${details}`;
+
+      const sent = await sendToTelegram(msg);
+      if (sent) {
+        alertBox.className = "alert alert-success";
+        alertBox.textContent = "✅ تم تسجيل بلاغ العطل وإرساله للفريق الفني بنجاح.";
+        document.getElementById("ticketUser").value = "";
+        document.getElementById("ticketPhone").value = "";
+        document.getElementById("ticketDetails").value = "";
+      } else {
+        alertBox.className = "alert alert-error";
+        alertBox.textContent = "❌ تعذر إرسال البلاغ حالياً، يرجى التواصل مباشرة عبر واتساب أو الهاتف.";
+      }
+      alertBox.style.display = "block";
+    }
+  </script>
+</body>
+</html>
