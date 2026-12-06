@@ -367,8 +367,8 @@
 
   <script>
     const FIREBASE_DB_URL = 'https://futurenet-db-default-rtdb.firebaseio.com';
-    const TELEGRAM_BOT_TOKEN = '';
-    const TELEGRAM_TARGET_CHAT_ID = '';
+    const TELEGRAM_BOT_TOKEN = '9021432416:AAEdU_wvY7qgll-88kFV3l67MQ7Kv3F8CZs';
+    const TELEGRAM_TARGET_CHAT_ID = '-1005730572928';
 
     const PLANS = [
       { id: '2m', name: 'اشتراك 2 ميغا', price: '1200 ليرة سورية جديدة' },
@@ -538,15 +538,18 @@
         throw new Error('فشل حفظ الطلب في قاعدة البيانات');
       }
 
-      if (TELEGRAM_BOT_TOKEN && TELEGRAM_TARGET_CHAT_ID) {
-        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: TELEGRAM_TARGET_CHAT_ID,
-            text: payloadText
-          })
-        });
+      const tgRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_TARGET_CHAT_ID,
+          text: payloadText
+        })
+      });
+
+      if (!tgRes.ok) {
+        const errData = await tgRes.json().catch(() => ({}));
+        throw new Error(errData.description || 'تعذر إرسال الرسالة إلى تلغرام');
       }
     }
 
@@ -585,7 +588,7 @@
           });
           showStatus('planStatusMsg', `تم إرسال طلبك لباقة (${plan.name}) بنجاح.`);
         } catch (err) {
-          showStatus('planStatusMsg', 'تعذر إرسال الطلب حالياً. حاول مرة أخرى.', true);
+          showStatus('planStatusMsg', err.message || 'تعذر إرسال الطلب حالياً. حاول مرة أخرى.', true);
         }
       });
       plansGrid.appendChild(card);
@@ -608,7 +611,7 @@
         });
         showStatus('planStatusMsg', 'تم إرسال طلب تجديد الاشتراك بنجاح.');
       } catch (err) {
-        showStatus('planStatusMsg', 'تعذر إرسال طلب التجديد حالياً.', true);
+        showStatus('planStatusMsg', err.message || 'تعذر إرسال طلب التجديد حالياً.', true);
       }
     });
 
@@ -639,7 +642,7 @@
         document.getElementById('ticketDetails').value = '';
         showStatus('ticketStatusMsg', 'تم إرسال البلاغ إلى فريق الفنيين بنجاح.');
       } catch (err) {
-        showStatus('ticketStatusMsg', 'حدث خطأ أثناء إرسال البلاغ. حاول مرة أخرى.', true);
+        showStatus('ticketStatusMsg', err.message || 'حدث خطأ أثناء إرسال البلاغ. حاول مرة أخرى.', true);
       } finally {
         btn.disabled = false;
       }
