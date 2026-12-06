@@ -3,137 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المستقبل نت | بوابة المشتركين</title>
+  <title>بوابة المشتركين — المستقبل نت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #070d19;
-      --card-bg: #0f192d;
-      --card-border: #1e2f52;
-      --primary: #00a8ff;
-      --primary-hover: #0086cc;
-      --accent: #10b981;
-      --danger: #ef4444;
-      --text-main: #f1f5f9;
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --bg-card-alt: #1e293b;
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --border: rgba(148, 163, 184, 0.16);
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #eab308;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Cairo', sans-serif;
     }
 
     body {
-      background-color: var(--bg-dark);
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-main) 55%);
       color: var(--text-main);
-      line-height: 1.6;
+      min-height: 100vh;
+      line-height: 1.65;
       padding-bottom: 40px;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 18px 14px;
     }
 
-    header {
+    .header {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
       text-align: center;
-      padding: 28px 16px;
-      background: linear-gradient(180deg, #0c1b36 0%, var(--bg-dark) 100%);
-      border-bottom: 1px solid var(--card-border);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .brand-logo-box {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #081526;
-      border: 1px solid rgba(0, 168, 255, 0.35);
-      border-radius: 16px;
-      padding: 8px 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 6px 20px rgba(0, 168, 255, 0.16);
+    .badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
-    .brand-logo-box img {
-      max-height: 68px;
-      max-width: 240px;
-      width: auto;
-      height: auto;
-      display: block;
-      border-radius: 10px;
-    }
-
-    header h1 {
-      font-size: 1.9rem;
+    .header h1 {
+      font-size: 1.5rem;
       font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 0.5px;
+      margin-bottom: 6px;
     }
 
-    header h1 span {
-      color: var(--primary);
-    }
-
-    header p {
+    .header p {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-top: 6px;
+      font-size: 0.92rem;
     }
 
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .tab-btn {
-      background: var(--card-bg);
+      background: var(--bg-card);
       color: var(--text-muted);
-      border: 1px solid var(--card-border);
-      padding: 12px 8px;
+      border: 1px solid var(--border);
       border-radius: 12px;
+      padding: 12px 8px;
+      font-family: inherit;
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: 0.2s ease;
     }
 
     .tab-btn.active {
-      background: var(--primary);
+      background: var(--accent);
       color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 14px rgba(0, 168, 255, 0.3);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28);
     }
 
-    .section {
-      display: none;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
+    .card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
     }
 
-    .section.active {
-      display: block;
-      animation: fadeIn 0.25s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-title {
-      font-size: 1.2rem;
+    .card-title {
+      font-size: 1.1rem;
       font-weight: 700;
-      margin-bottom: 14px;
-      color: #fff;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -145,168 +127,460 @@
 
     label {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
       margin-bottom: 6px;
+      font-weight: 600;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 12px 14px;
-      background: #081020;
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      color: #fff;
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
       font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s;
     }
 
     input:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
     }
 
     .btn {
       width: 100%;
-      padding: 12px;
+      background: var(--accent);
+      color: #fff;
       border: none;
-      border-radius: 10px;
-      font-size: 1rem;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.2s ease;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
+    .btn:hover:not(:disabled) {
+      background: var(--accent-hover);
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      margin-top: 8px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #283548;
     }
 
     .result-box {
       margin-top: 16px;
-      padding: 16px;
-      background: #081020;
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      display: none;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
     }
 
-    .result-box p {
-      margin-bottom: 6px;
-      font-size: 0.95rem;
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      font-size: 0.92rem;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      font-weight: 700;
+      text-align: left;
     }
 
     .plans-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 12px;
     }
 
-    .plan-card {
-      background: #081020;
-      border: 1px solid var(--card-border);
+    .plan-item {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 12px;
-      text-align: center;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .plan-speed {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
+    .plan-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
     }
 
     .plan-price {
-      background: #0f2142;
-      color: var(--primary);
-      font-size: 1.3rem;
-      font-weight: 800;
-      padding: 8px;
-      border-radius: 10px;
-    }
-
-    .plan-price small {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .contact-bar {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .contact-bar p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-    }
-
-    .contact-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .contact-link {
-      display: inline-block;
-      padding: 11px;
-      border-radius: 10px;
-      text-decoration: none;
+      color: var(--accent);
       font-weight: 700;
-      font-size: 0.95rem;
-      color: #fff;
-    }
-
-    .whatsapp-btn {
-      background: #16a34a;
-    }
-
-    .call-btn {
-      background: #2563eb;
+      font-size: 0.9rem;
     }
 
     .alert {
-      padding: 12px;
-      border-radius: 10px;
       margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
       font-size: 0.9rem;
-      display: none;
+      font-weight: 600;
     }
 
     .alert-success {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid var(--accent);
-      color: #6ee7b7;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
     }
 
     .alert-error {
       background: rgba(239, 68, 68, 0.15);
-      border: 1px solid var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
       color: #fca5a5;
     }
 
+    .footer-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
     @media (max-width: 480px) {
-      .plans-grid, .contact-actions {
+      .tabs {
         grid-template-columns: 1fr;
+      }
+      .header h1 {
+        font-size: 1.3rem;
       }
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header class="header">
+      <div class="badge">المستقبل نت • خدمة المشتركين</div>
+      <h1>بوابة المشتركين الإلكترونية</h1>
+      <p>استعلام عن الاشتراك، طلب تجديد أو تغيير باقة، وإرسال بلاغات الأعطال مباشرة لفريق الدعم الفني</p>
+    </header>
 
-  <header>
-    <div class="brand-logo-box">
-      <img src="data:image/png;base64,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
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="account">👤 حسابي والاشتراك</button>
+      <button class="tab-btn" data-tab="plans">📦 الباقات والتجديد</button>
+      <button class="tab-btn" data-tab="support">🛠️ بلاغ عطل</button>
+    </div>
+
+    <!-- تبويب 1: الاستعلام عن الاشتراك -->
+    <section id="tab-account" class="card">
+      <h2 class="card-title">🔍 الاستعلام عن حالة الاشتراك</h2>
+      <div class="form-group">
+        <label for="lookupInput">الاسم الثلاثي أو رقم الهاتف</label>
+        <input
+          type="text"
+          id="lookupInput"
+          placeholder="مثال: أحمد محمد العلي أو 093xxxxxxx"
+          autocomplete="off"
+        />
+      </div>
+      <button id="lookupBtn" class="btn">عرض بيانات الاشتراك</button>
+      <div id="accountResult" class="hidden"></div>
+    </section>
+
+    <!-- تبويب 2: الباقات والتجديد -->
+    <section id="tab-plans" class="card hidden">
+      <h2 class="card-title">📦 الباقات المتاحة وطلب التجديد</h2>
+      <div class="form-group">
+        <label for="requesterName">اسم المشترك أو رقم الهاتف (لتأكيد الطلب)</label>
+        <input
+          type="text"
+          id="requesterName"
+          placeholder="اكتب اسمك الثلاثي أو رقم هاتفك"
+        />
+      </div>
+      <button id="renewCurrentBtn" class="btn btn-secondary" style="margin-top:0; margin-bottom:14px;">
+        ✅ طلب تجديد الاشتراك الحالي
+      </button>
+      <div id="plansGrid" class="plans-grid"></div>
+      <div id="planStatusMsg"></div>
+    </section>
+
+    <!-- تبويب 3: بلاغ عطل -->
+    <section id="tab-support" class="card hidden">
+      <h2 class="card-title">🛠️ إرسال بلاغ عطل فني</h2>
+      <div class="form-group">
+        <label for="ticketSubscriber">اسم المشترك أو رقم الهاتف</label>
+        <input
+          type="text"
+          id="ticketSubscriber"
+          placeholder="اكتب الاسم الثلاثي أو رقم التواصل"
+        />
+      </div>
+      <div class="form-group">
+        <label for="ticketType">نوع المشكلة</label>
+        <select id="ticketType">
+          <option value="انقطاع كامل في الإنترنت">🔴 انقطاع كامل في الإنترنت</option>
+          <option value="بطء أو تقطيع في الخدمة">🟡 بطء أو تقطيع في الخدمة</option>
+          <option value="مشكلة في الراوتر أو الإشارة">📡 مشكلة في الراوتر أو الإشارة</option>
+          <option value="استفسار أو عطل عام">⚙️ استفسار أو عطل عام</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="ticketDetails">المنطقة ووصف المشكلة</label>
+        <textarea
+          id="ticketDetails"
+          placeholder="اذكر المنطقة/البرج وتفاصيل العطل بوضوح..."
+        ></textarea>
+      </div>
+      <button id="sendTicketBtn" class="btn">إرسال البلاغ إلى فريق الفنيين</button>
+      <div id="ticketStatusMsg"></div>
+    </section>
+
+    <div class="footer-note">
+      للتواصل المباشر أو واتساب: <strong>0931736096</strong> (يومياً من 9 صباحاً حتى 10 مساءً)
+    </div>
+  </div>
+
+  <script>
+    // الإعدادات الأساسية (حدّث TELEGRAM_BOT_TOKEN و TELEGRAM_TARGET_CHAT_ID حسب إعدادك)
+    const FIREBASE_DB_URL = 'https://futurenet-db-default-rtdb.firebaseio.com';
+    const TELEGRAM_BOT_TOKEN = ''; // ضع توكن البوت هنا إذا أردت الإرسال المباشر من الصفحة
+    const TELEGRAM_TARGET_CHAT_ID = ''; // ضع معرف غروب الفنيين (مثلاً -100...) أو معرف الإدارة
+
+    const PLANS = [
+      { id: '2m', name: 'اشتراك 2 ميغا', price: '1200 ليرة سورية جديدة' },
+      { id: '3m', name: 'اشتراك 3 ميغا', price: '1400 ليرة سورية جديدة' },
+      { id: '4m', name: 'اشتراك 4 ميغا', price: '1700 ليرة سورية جديدة' },
+      { id: '6m', name: 'اشتراك 6 ميغا', price: '2200 ليرة سورية جديدة' },
+      { id: '8m', name: 'اشتراك 8 ميغا', price: '2800 ليرة سورية جديدة' },
+      { id: '10m', name: 'اشتراك 10 ميغا', price: '3000 ليرة سورية جديدة' },
+      { id: '16m', name: 'اشتراك 16 ميغا', price: '4300 ليرة سورية جديدة' },
+      { id: '24m', name: 'اشتراك 24 ميغا', price: '6000 ليرة سورية جديدة' }
+    ];
+
+    // التنقل بين التبويبات
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const targetTab = btn.dataset.tab;
+        ['account', 'plans', 'support'].forEach((name) => {
+          document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== targetTab);
+        });
+      });
+    });
+
+    function normalizeText(input) {
+      if (!input) return '';
+      return String(input)
+        .trim()
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/[^\w\s\u0600-\u06FF]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function calculateDaysLeft(expiryDateStr) {
+      if (!expiryDateStr) return null;
+      const target = new Date(`${expiryDateStr}T23:59:59`);
+      if (Number.isNaN(target.getTime())) return null;
+      return Math.ceil((target.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+    }
+
+    async function findSubscriber(queryText) {
+      const cleanQuery = normalizeText(queryText);
+      if (!cleanQuery) return null;
+
+      const res = await fetch(`${FIREBASE_DB_URL}/subscribers.json`);
+      if (!res.ok) throw new Error('تعذر الاتصال بقاعدة البيانات');
+      const data = await res.json();
+      if (!data || typeof data !== 'object') return null;
+
+      for (const [key, item] of Object.entries(data)) {
+        if (!item || typeof item !== 'object') continue;
+        const fields = [
+          key,
+          item.fullName,
+          item.name,
+          item.phone,
+          item.mobile,
+          item.username
+        ]
+          .filter(Boolean)
+          .map(normalizeText);
+
+        if (fields.some((f) => f === cleanQuery || f.includes(cleanQuery))) {
+          const daysLeft =
+            typeof item.daysLeft === 'number'
+              ? item.daysLeft
+              : calculateDaysLeft(item.expiryDate);
+
+          return {
+            fullName: item.fullName || item.name || key,
+            status: item.status || 'فعّال ✅',
+            plan: item.plan || 'غير محدد',
+            tower: item.tower ? String(item.tower) : 'غير محدد',
+            expiryDate: item.expiryDate || 'غير محدد',
+            daysLeft
+          };
+        }
+      }
+      return null;
+    }
+
+    function renderAccountInfo(sub) {
+      const daysLabel =
+        typeof sub.daysLeft === 'number'
+          ? sub.daysLeft >= 0
+            ? ` (متبقي ${sub.daysLeft} يوم)`
+            : ` (منتهي منذ ${Math.abs(sub.daysLeft)} يوم)`
+          : '';
+
+      const box = document.getElementById('accountResult');
+      box.className = 'result-box';
+      box.innerHTML = `
+        <div class="info-row">
+          <span class="info-label">الاسم:</span>
+          <span class="info-value">${sub.fullName}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">الحالة:</span>
+          <span class="info-value">${sub.status}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">الباقة:</span>
+          <span class="info-value">${sub.plan}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">البرج المتصل منه:</span>
+          <span class="info-value">${sub.tower}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">تاريخ الانتهاء:</span>
+          <span class="info-value">${sub.expiryDate}${daysLabel}</span>
+        </div>
+      `;
+
+      // تعبئة الاسم تلقائياً في تبويبي التجديد والبلاغ لتسهيل الاستخدام
+      if (!document.getElementById('requesterName').value) {
+        document.getElementById('requesterName').value = sub.fullName;
+      }
+      if (!document.getElementById('ticketSubscriber').value) {
+        document.getElementById('ticketSubscriber').value = sub.fullName;
+      }
+    }
+
+    document.getElementById('lookupBtn').addEventListener('click', async () => {
+      const inputVal = document.getElementById('lookupInput').value.trim();
+      const box = document.getElementById('accountResult');
+      if (!inputVal) {
+        box.className = 'alert alert-error';
+        box.textContent = 'يرجى إدخال الاسم الثلاثي أو رقم الهاتف أولاً.';
+        return;
+      }
+
+      box.className = 'result-box';
+      box.textContent = 'جاري البحث عن بيانات الاشتراك...';
+
+      try {
+        const sub = await findSubscriber(inputVal);
+        if (!sub) {
+          box.className = 'alert alert-error';
+          box.textContent = 'لم يتم العثور على اشتراك مطابق. تأكد من صحة الاسم أو الرقم.';
+          return;
+        }
+        renderAccountInfo(sub);
+      } catch (err) {
+        box.className = 'alert alert-error';
+        box.textContent = 'حدث خطأ أثناء جلب البيانات. حاول مرة أخرى.';
+      }
+    });
+
+    // حفظ الطلب في Firebase وإرساله إلى تلغرام إذا تم ضبط التوكن والمعرف
+    async function dispatchRequest({ category, payloadText, firebasePath, recordData }) {
+      const dbRes = await fetch(`${FIREBASE_DB_URL}/${firebasePath}.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...recordData,
+          source: 'web_portal',
+          createdAt: new Date().toISOString()
+        })
+      });
+
+      if (!dbRes.ok) {
+        throw new Error('فشل حفظ الطلب في قاعدة البيانات');
+      }
+
+      if (TELEGRAM_BOT_TOKEN && TELEGRAM_TARGET_CHAT_ID) {
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_TARGET_CHAT_ID,
+            text: payloadText
+          })
+        });
+      }
+    }
+
+    function showStatus(elId, message, isError = false) {
+      const el = document.getElementById(elId);
+      el.className = `alert ${isError ? 'alert-error' : 'alert-success'}`;
+      el.textContent = message;
+    }
+
+    // بناء بطاقات الباقات
+    const plansGrid = document.getElementById('plansGrid');
+    PLANS.forEach((plan) => {
+      const card = document.createElement('div');
+      card.className = 'plan-item';
+      card.innerHTML = `
+        <div>
+          <div class="plan-name">${plan.name}</div>
+          <div class="plan-price">${plan.price}</div>
+        </div>
+        <button class="btn" type="button">طلب هذه الباقة</button>
+      `;
+      card.querySelector('button').addEventListener('click', async () => {
+        const name = document.getElementById('requesterName').value.trim();
+        if (!name) {
+          
