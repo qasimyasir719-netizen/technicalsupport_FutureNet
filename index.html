@@ -19,7 +19,6 @@
       --border: rgba(148, 163, 184, 0.16);
       --success: #22c55e;
       --danger: #ef4444;
-      --warning: #eab308;
     }
 
     * {
@@ -44,7 +43,7 @@
     }
 
     .header {
-      background: rgba(17, 24, 39, 0.9);
+      background: rgba(17, 24, 39, 0.92);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 20px;
@@ -116,9 +115,6 @@
       font-size: 1.1rem;
       font-weight: 700;
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .form-group {
@@ -182,7 +178,6 @@
       background: var(--bg-card-alt);
       border: 1px solid var(--border);
       color: var(--text-main);
-      margin-top: 8px;
     }
 
     .btn-secondary:hover:not(:disabled) {
@@ -303,7 +298,6 @@
       <button class="tab-btn" data-tab="support">🛠️ بلاغ عطل</button>
     </div>
 
-    <!-- تبويب 1: الاستعلام عن الاشتراك -->
     <section id="tab-account" class="card">
       <h2 class="card-title">🔍 الاستعلام عن حالة الاشتراك</h2>
       <div class="form-group">
@@ -319,7 +313,6 @@
       <div id="accountResult" class="hidden"></div>
     </section>
 
-    <!-- تبويب 2: الباقات والتجديد -->
     <section id="tab-plans" class="card hidden">
       <h2 class="card-title">📦 الباقات المتاحة وطلب التجديد</h2>
       <div class="form-group">
@@ -330,14 +323,13 @@
           placeholder="اكتب اسمك الثلاثي أو رقم هاتفك"
         />
       </div>
-      <button id="renewCurrentBtn" class="btn btn-secondary" style="margin-top:0; margin-bottom:14px;">
+      <button id="renewCurrentBtn" class="btn btn-secondary" style="margin-bottom:14px;">
         ✅ طلب تجديد الاشتراك الحالي
       </button>
       <div id="plansGrid" class="plans-grid"></div>
       <div id="planStatusMsg"></div>
     </section>
 
-    <!-- تبويب 3: بلاغ عطل -->
     <section id="tab-support" class="card hidden">
       <h2 class="card-title">🛠️ إرسال بلاغ عطل فني</h2>
       <div class="form-group">
@@ -374,10 +366,9 @@
   </div>
 
   <script>
-    // الإعدادات الأساسية (حدّث TELEGRAM_BOT_TOKEN و TELEGRAM_TARGET_CHAT_ID حسب إعدادك)
     const FIREBASE_DB_URL = 'https://futurenet-db-default-rtdb.firebaseio.com';
-    const TELEGRAM_BOT_TOKEN = ''; // ضع توكن البوت هنا إذا أردت الإرسال المباشر من الصفحة
-    const TELEGRAM_TARGET_CHAT_ID = ''; // ضع معرف غروب الفنيين (مثلاً -100...) أو معرف الإدارة
+    const TELEGRAM_BOT_TOKEN = '';
+    const TELEGRAM_TARGET_CHAT_ID = '';
 
     const PLANS = [
       { id: '2m', name: 'اشتراك 2 ميغا', price: '1200 ليرة سورية جديدة' },
@@ -390,7 +381,6 @@
       { id: '24m', name: 'اشتراك 24 ميغا', price: '6000 ليرة سورية جديدة' }
     ];
 
-    // التنقل بين التبويبات
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
@@ -499,7 +489,6 @@
         </div>
       `;
 
-      // تعبئة الاسم تلقائياً في تبويبي التجديد والبلاغ لتسهيل الاستخدام
       if (!document.getElementById('requesterName').value) {
         document.getElementById('requesterName').value = sub.fullName;
       }
@@ -534,8 +523,7 @@
       }
     });
 
-    // حفظ الطلب في Firebase وإرساله إلى تلغرام إذا تم ضبط التوكن والمعرف
-    async function dispatchRequest({ category, payloadText, firebasePath, recordData }) {
+    async function dispatchRequest({ payloadText, firebasePath, recordData }) {
       const dbRes = await fetch(`${FIREBASE_DB_URL}/${firebasePath}.json`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -568,7 +556,6 @@
       el.textContent = message;
     }
 
-    // بناء بطاقات الباقات
     const plansGrid = document.getElementById('plansGrid');
     PLANS.forEach((plan) => {
       const card = document.createElement('div');
@@ -583,4 +570,80 @@
       card.querySelector('button').addEventListener('click', async () => {
         const name = document.getElementById('requesterName').value.trim();
         if (!name) {
-          
+          showStatus('planStatusMsg', 'يرجى كتابة اسمك أو رقم هاتفك أولاً.', true);
+          return;
+        }
+
+        try {
+          await dispatchRequest({
+            firebasePath: 'web_plan_requests',
+            recordData: { requester: name, plan: plan.name, price: plan.price },
+            payloadText:
+              `📦 طلب باقة من بوابة الويب (بدون تلغرام)\n` +
+              `• المشترك: ${name}\n` +
+              `• الباقة: ${plan.name} (${plan.price})`
+          });
+          showStatus('planStatusMsg', `تم إرسال طلبك لباقة (${plan.name}) بنجاح.`);
+        } catch (err) {
+          showStatus('planStatusMsg', 'تعذر إرسال الطلب حالياً. حاول مرة أخرى.', true);
+        }
+      });
+      plansGrid.appendChild(card);
+    });
+
+    document.getElementById('renewCurrentBtn').addEventListener('click', async () => {
+      const name = document.getElementById('requesterName').value.trim();
+      if (!name) {
+        showStatus('planStatusMsg', 'يرجى كتابة اسمك أو رقم هاتفك أولاً.', true);
+        return;
+      }
+
+      try {
+        await dispatchRequest({
+          firebasePath: 'web_plan_requests',
+          recordData: { requester: name, type: 'renewal' },
+          payloadText:
+            `💰 طلب تجديد اشتراك حالي من بوابة الويب\n` +
+            `• المشترك: ${name}`
+        });
+        showStatus('planStatusMsg', 'تم إرسال طلب تجديد الاشتراك بنجاح.');
+      } catch (err) {
+        showStatus('planStatusMsg', 'تعذر إرسال طلب التجديد حالياً.', true);
+      }
+    });
+
+    document.getElementById('sendTicketBtn').addEventListener('click', async () => {
+      const subscriber = document.getElementById('ticketSubscriber').value.trim();
+      const type = document.getElementById('ticketType').value;
+      const details = document.getElementById('ticketDetails').value.trim();
+
+      if (!subscriber || !details) {
+        showStatus('ticketStatusMsg', 'يرجى إدخال اسم المشترك وتفاصيل العطل.', true);
+        return;
+      }
+
+      const btn = document.getElementById('sendTicketBtn');
+      btn.disabled = true;
+
+      try {
+        await dispatchRequest({
+          firebasePath: 'web_tickets',
+          recordData: { subscriber, type, details },
+          payloadText:
+            `🛠️ بلاغ عطل جديد من بوابة الويب\n` +
+            `• المشترك: ${subscriber}\n` +
+            `• النوع: ${type}\n` +
+            `• التفاصيل: ${details}`
+        });
+
+        document.getElementById('ticketDetails').value = '';
+        showStatus('ticketStatusMsg', 'تم إرسال البلاغ إلى فريق الفنيين بنجاح.');
+      } catch (err) {
+        showStatus('ticketStatusMsg', 'حدث خطأ أثناء إرسال البلاغ. حاول مرة أخرى.', true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
