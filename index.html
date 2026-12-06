@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المستقبل نت | بوابة المشتركين والدعم الفني</title>
+  <title>المستقبل نت | بوابة المشتركين</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -35,7 +35,7 @@
     .container {
       max-width: 720px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 0 16px;
     }
 
     header {
@@ -44,6 +44,27 @@
       background: linear-gradient(180deg, #0c1b36 0%, var(--bg-dark) 100%);
       border-bottom: 1px solid var(--card-border);
       margin-bottom: 20px;
+    }
+
+    .brand-logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #081526;
+      border: 1px solid rgba(0, 168, 255, 0.35);
+      border-radius: 16px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0, 168, 255, 0.16);
+    }
+
+    .brand-logo-box img {
+      max-height: 68px;
+      max-width: 240px;
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 10px;
     }
 
     header h1 {
@@ -138,6 +159,7 @@
       color: #fff;
       font-size: 0.95rem;
       outline: none;
+      transition: border-color 0.2s ease;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -162,12 +184,6 @@
 
     .btn-primary:hover {
       background: var(--primary-hover);
-    }
-
-    .btn-success {
-      background: var(--accent);
-      color: #fff;
-      margin-top: 10px;
     }
 
     .result-box {
@@ -199,13 +215,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 10px;
     }
 
     .plan-speed {
       font-size: 1.05rem;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 8px;
     }
 
     .plan-price {
@@ -215,7 +231,6 @@
       font-weight: 800;
       padding: 8px;
       border-radius: 10px;
-      margin-bottom: 10px;
     }
 
     .plan-price small {
@@ -223,11 +238,6 @@
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--text-muted);
-    }
-
-    .btn-sm {
-      padding: 8px 10px;
-      font-size: 0.85rem;
     }
 
     .contact-bar {
@@ -289,7 +299,7 @@
     }
 
     @media (max-width: 480px) {
-      .plans-grid {
+      .plans-grid, .contact-actions {
         grid-template-columns: 1fr;
       }
     }
@@ -298,315 +308,5 @@
 <body>
 
   <header>
-    <h1>المستقبل <span>نت</span> 🌐</h1>
-    <p>بوابة المشتركين — الاستعلام عن الاشتراك، الباقات، والدعم الفني</p>
-  </header>
-
-  <div class="container">
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('account', this)">👤 اشتراكي</button>
-      <button class="tab-btn" onclick="switchTab('plans', this)">📦 الباقات</button>
-      <button class="tab-btn" onclick="switchTab('support', this)">🛠️ الدعم الفني</button>
-    </div>
-
-    <div id="account" class="section active">
-      <div class="section-title">👤 الاستعلام عن حالة الاشتراك</div>
-      <div class="form-group">
-        <label for="usernameInput">أدخل الاسم الثلاثي للمشترك:</label>
-        <input type="text" id="usernameInput" placeholder="مثال: خضير سليمان الناصر" />
-      </div>
-      <button class="btn btn-primary" onclick="checkAccount()">عرض بيانات الاشتراك</button>
-
-      <div id="accountResult" class="result-box"></div>
-    </div>
-
-    <div id="plans" class="section">
-      <div class="section-title">📦 باقات المستقبل نت — اختر الباقة المناسبة لك</div>
-      <div class="plans-grid" id="plansContainer"></div>
-
-      <div style="margin-top: 18px; border-top: 1px solid var(--card-border); padding-top: 16px;">
-        <div class="section-title" style="font-size: 1.05rem;">✅ إرسال طلب اشتراك أو تجديد</div>
-        <div class="form-group">
-          <label for="orderName">اسم المشترك أو الاسم الكامل:</label>
-          <input type="text" id="orderName" placeholder="اكتب اسمك الثلاثي" />
-        </div>
-        <div class="form-group">
-          <label for="orderPhone">رقم الهاتف / واتساب للتواصل:</label>
-          <input type="tel" id="orderPhone" placeholder="09xxxxxxxx" />
-        </div>
-        <div class="form-group">
-          <label for="orderPlanSelect">الباقة المطلوبة:</label>
-          <select id="orderPlanSelect">
-            <option value="تجديد الاشتراك الحالي">تجديد الاشتراك الحالي</option>
-          </select>
-        </div>
-        <button class="btn btn-success" onclick="submitPlanOrder()">إرسال الطلب الآن</button>
-        <div id="orderAlert" class="alert"></div>
-      </div>
-    </div>
-
-    <div id="support" class="section">
-      <div class="section-title">🛠️ الإبلاغ عن عطل أو مشكلة فنية</div>
-      <div class="form-group">
-        <label for="ticketType">نوع المشكلة:</label>
-        <select id="ticketType">
-          <option value="🔴 انقطاع كامل في الإنترنت">🔴 انقطاع كامل في الإنترنت</option>
-          <option value="🟡 بطء أو تقطيع في الخدمة">🟡 بطء أو تقطيع في الخدمة</option>
-          <option value="📡 مشكلة في الراوتر أو الإشارة">📡 مشكلة في الراوتر أو الإشارة</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="ticketUser">اسم المشترك / المنطقة:</label>
-        <input type="text" id="ticketUser" placeholder="الاسم والمنطقة" />
-      </div>
-      <div class="form-group">
-        <label for="ticketPhone">رقم التواصل:</label>
-        <input type="tel" id="ticketPhone" placeholder="09xxxxxxxx" />
-      </div>
-      <div class="form-group">
-        <label for="ticketDetails">وصف قصير للمشكلة:</label>
-        <textarea id="ticketDetails" rows="3" placeholder="اشرح المشكلة باختصار..."></textarea>
-      </div>
-      <button class="btn btn-primary" onclick="submitTicket()">إرسال بلاغ العطل</button>
-      <div id="ticketAlert" class="alert"></div>
-    </div>
-
-    <div class="contact-bar">
-      <p>أوقات الدوام: يومياً من الساعة 9 صباحاً حتى 10 مساءً | رقم الخدمة: <strong>0931736096</strong></p>
-      <div class="contact-actions">
-        <a href="https://wa.me/963931736096" target="_blank" class="contact-link whatsapp-btn">💬 تواصل واتساب</a>
-        <a href="tel:0931736096" class="contact-link call-btn">📞 اتصال مباشر</a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const TELEGRAM_BOT_TOKEN = "9021432416:AAEdU_wvY7qgll-88kFV3l67MQ7Kv3F8CZs";
-    const ADMIN_CHAT_ID = "570685118";
-    const FIREBASE_DB_URL = "https://futurenet-db-default-rtdb.firebaseio.com";
-
-    const PLANS = [
-      { name: "اشتراك 2 ميغا", price: "1200" },
-      { name: "اشتراك 3 ميغا", price: "1400" },
-      { name: "اشتراك 4 ميغا", price: "1700" },
-      { name: "اشتراك 6 ميغا", price: "2200" },
-      { name: "اشتراك 8 ميغا", price: "2800" },
-      { name: "اشتراك 10 ميغا", price: "3000" },
-      { name: "اشتراك 16 ميغا", price: "4300" },
-      { name: "اشتراك 24 ميغا", price: "6000" }
-    ];
-
-    const plansContainer = document.getElementById("plansContainer");
-    const orderPlanSelect = document.getElementById("orderPlanSelect");
-
-    PLANS.forEach(plan => {
-      const card = document.createElement("div");
-      card.className = "plan-card";
-      card.innerHTML = `
-        <div class="plan-speed">${plan.name}</div>
-        <div class="plan-price">${plan.price} <small>ليرة سورية جديدة</small></div>
-        <button class="btn btn-primary btn-sm" onclick="choosePlan('${plan.name} (${plan.price} ل.س)')">اختيار الباقة</button>
-      `;
-      plansContainer.appendChild(card);
-
-      const option = document.createElement("option");
-      option.value = `${plan.name} (${plan.price} ليرة سورية جديدة)`;
-      option.textContent = `${plan.name} — ${plan.price} ل.س`;
-      orderPlanSelect.appendChild(option);
-    });
-
-    function switchTab(tabId, btn) {
-      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(tabId).classList.add("active");
-      btn.classList.add("active");
-    }
-
-    function choosePlan(planLabel) {
-      orderPlanSelect.value = planLabel;
-      document.getElementById("orderName").focus();
-    }
-
-    function normalizeLookupKey(input) {
-      if (!input) return "";
-      let s = String(input).trim().toLowerCase();
-      s = s.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه");
-      s = s.replace(/[^\w\s\u0600-\u06FF]/g, " ");
-      s = s.replace(/\s+/g, "_").replace(/^_+|_+$/g, "");
-      return s;
-    }
-
-    function calculateDaysLeft(expiryDateStr) {
-      if (!expiryDateStr) return null;
-      const target = new Date(`${expiryDateStr}T23:59:59`);
-      if (Number.isNaN(target.getTime())) return null;
-      const diffMs = target.getTime() - Date.now();
-      return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-    }
-
-    async function findSubscriberInFirebase(rawQuery) {
-      const normalized = normalizeLookupKey(rawQuery);
-      if (!normalized) return null;
-
-      for (const candidate of [rawQuery.trim(), normalized]) {
-        if (!candidate) continue;
-        const directRes = await fetch(`${FIREBASE_DB_URL}/subscribers/${encodeURIComponent(candidate)}.json`);
-        if (directRes.ok) {
-          const data = await directRes.json();
-          if (data && typeof data === "object") {
-            return { key: candidate, data };
-          }
-        }
-      }
-
-      const allRes = await fetch(`${FIREBASE_DB_URL}/subscribers.json`);
-      if (!allRes.ok) return null;
-      const allData = await allRes.json();
-      if (!allData || typeof allData !== "object") return null;
-
-      for (const [key, val] of Object.entries(allData)) {
-        if (!val || typeof val !== "object") continue;
-        const keyNorm = normalizeLookupKey(key);
-        const nameNorm = normalizeLookupKey(val.fullName || "");
-        if (keyNorm === normalized || (nameNorm && nameNorm === normalized)) {
-          return { key, data: val };
-        }
-      }
-
-      return null;
-    }
-
-    async function checkAccount() {
-      const rawInput = document.getElementById("usernameInput").value.trim();
-      const resultBox = document.getElementById("accountResult");
-      resultBox.style.display = "block";
-
-      if (!rawInput) {
-        resultBox.innerHTML = `<p style="color:#fca5a5;">⚠️ يرجى إدخال الاسم الثلاثي أولاً.</p>`;
-        return;
-      }
-
-      resultBox.innerHTML = `<p style="color:#94a3b8;">⏳ جاري التحقق من بيانات الاشتراك...</p>`;
-
-      try {
-        const found = await findSubscriberInFirebase(rawInput);
-
-        if (!found) {
-          resultBox.innerHTML = `<p style="color:#fca5a5;">❌ لم يتم العثور على اسم المشترك <strong>${rawInput}</strong> في قاعدة البيانات.</p>`;
-          return;
-        }
-
-        const user = found.data;
-        const displayName = user.fullName || rawInput;
-        const towerVal = user.tower ? String(user.tower) : "غير محدد";
-        const days = typeof user.daysLeft === "number" ? user.daysLeft : calculateDaysLeft(user.expiryDate);
-        const daysLabel =
-          typeof days === "number"
-            ? days >= 0
-              ? `(متبقي ${days} يوم)`
-              : `(منتهي منذ ${Math.abs(days)} يوم)`
-            : "";
-
-        resultBox.innerHTML = `
-          <p><strong>👤 الاسم الثلاثي:</strong> ${displayName}</p>
-          <p><strong>📡 الحالة:</strong> ${user.status || "فعّال ✅"}</p>
-          <p><strong>📦 الباقة:</strong> ${user.plan || "غير محدد"}</p>
-          <p><strong>🗼 البرج المتصل منه:</strong> ${towerVal}</p>
-          <p><strong>📅 تاريخ الانتهاء:</strong> ${user.expiryDate || "غير محدد"} ${daysLabel}</p>
-          <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="quickRenew('${displayName}')">✅ طلب تجديد هذا الاشتراك</button>
-        `;
-      } catch (err) {
-        resultBox.innerHTML = `<p style="color:#fca5a5;">⚠️ تعذر الاتصال بقاعدة البيانات حالياً، يرجى المحاولة لاحقاً.</p>`;
-      }
-    }
-
-    function quickRenew(subscriberName) {
-      const plansTabBtn = document.querySelectorAll(".tab-btn")[1];
-      switchTab("plans", plansTabBtn);
-      document.getElementById("orderName").value = subscriberName;
-      orderPlanSelect.value = "تجديد الاشتراك الحالي";
-    }
-
-    async function sendToTelegram(text) {
-      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-      const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: ADMIN_CHAT_ID,
-          text: text,
-          parse_mode: "Markdown"
-        })
-      });
-      return response.ok;
-    }
-
-    async function submitPlanOrder() {
-      const name = document.getElementById("orderName").value.trim();
-      const phone = document.getElementById("orderPhone").value.trim();
-      const plan = document.getElementById("orderPlanSelect").value;
-      const alertBox = document.getElementById("orderAlert");
-
-      if (!name || !phone) {
-        alertBox.className = "alert alert-error";
-        alertBox.textContent = "⚠️ يرجى إدخال الاسم ورقم الهاتف للتواصل.";
-        alertBox.style.display = "block";
-        return;
-      }
-
-      const msg =
-        `🌐 *طلب باقة / تجديد من الموقع*\n` +
-        `• الباقة المطلوبة: *${plan}*\n` +
-        `• المشترك: ${name}\n` +
-        `• رقم الهاتف: \`${phone}\``;
-
-      const sent = await sendToTelegram(msg);
-      if (sent) {
-        alertBox.className = "alert alert-success";
-        alertBox.textContent = "✅ تم إرسال طلبك بنجاح! سيتواصل معك فريق المستقبل نت قريباً.";
-        document.getElementById("orderName").value = "";
-        document.getElementById("orderPhone").value = "";
-      } else {
-        alertBox.className = "alert alert-error";
-        alertBox.textContent = "❌ تعذر إرسال الطلب حالياً، يرجى المحاولة لاحقاً أو التواصل واتساب.";
-      }
-      alertBox.style.display = "block";
-    }
-
-    async function submitTicket() {
-      const type = document.getElementById("ticketType").value;
-      const user = document.getElementById("ticketUser").value.trim();
-      const phone = document.getElementById("ticketPhone").value.trim();
-      const details = document.getElementById("ticketDetails").value.trim();
-      const alertBox = document.getElementById("ticketAlert");
-
-      if (!user || !details) {
-        alertBox.className = "alert alert-error";
-        alertBox.textContent = "⚠️ يرجى كتابة اسم المشترك / المنطقة ووصف المشكلة.";
-        alertBox.style.display = "block";
-        return;
-      }
-
-      const msg =
-        `🚨 *بلاغ عطل جديد من الموقع*\n` +
-        `• النوع: ${type}\n` +
-        `• المشترك / المنطقة: ${user}\n` +
-        `• رقم التواصل: \`${phone || "غير مرفق"}\`\n` +
-        `• التفاصيل: ${details}`;
-
-      const sent = await sendToTelegram(msg);
-      if (sent) {
-        alertBox.className = "alert alert-success";
-        alertBox.textContent = "✅ تم تسجيل بلاغ العطل وإرساله للفريق الفني بنجاح.";
-        document.getElementById("ticketUser").value = "";
-        document.getElementById("ticketPhone").value = "";
-        document.getElementById("ticketDetails").value = "";
-      } else {
-        alertBox.className = "alert alert-error";
-        alertBox.textContent = "❌ تعذر إرسال البلاغ حالياً، يرجى التواصل مباشرة عبر واتساب أو الهاتف.";
-      }
-      alertBox.style.display = "block";
-    }
-  </script>
-</body>
-</html>
+    <div class="brand-logo-box">
+      <img src="data:image/png;base64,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
